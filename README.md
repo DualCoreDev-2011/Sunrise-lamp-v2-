@@ -1,0 +1,64 @@
+# Sunrise Lamp
+
+An ESP32 sunrise alarm lamp that runs its **own Wi-Fi hotspot** - no router, no internet, no app install. Join the hotspot on your phone, and a web UI opens with everything you need.
+
+## Features
+
+- **Sunrise alarm**: gradual red-to-warm-white glow ending at your wake-up time, per-day schedule, optional wake-up chime
+- **Evening wind-down**: dims the light down before bed
+- **Light now**: pick a colour and brightness, with separate *Turn light on* / *Turn light off* buttons and an ultra-dim night light
+- **Modes**: Breathing pacer, Focus light, Candlelight, Power nap, Party
+- **Breathing cues**: light colour changes per phase (blue in, purple hold, amber out) plus optional buzzer sounds (rising chirp = in, falling chirp = out, tick = hold)
+- **Settings tab**: custom breathing pattern, per-mode brightness, colours, auto-off timers, buzzer on/off
+- Installable as a phone web app (PWA), settings saved in flash
+
+## Hardware
+
+| Part | Notes |
+|------|-------|
+| ESP32 dev board | "ESP32 Dev Module" |
+| WS2812B strips | 16 LEDs total (change `NUM_LEDS` for more) |
+| 5 V supply | Size for your LED count; current is capped at 600 mA in code (`MAX_MA`) |
+| 330 ohm resistor | In series with the LED data line |
+| Passive buzzer (optional) | For chimes and breathing cues |
+
+### Wiring
+
+| Signal | ESP32 pin |
+|--------|-----------|
+| LED data (via 330 ohm) | GPIO 18 |
+| Buzzer + (or I/O on a 3-pin module) | GPIO 25 |
+| Buzzer - | GND |
+| LED 5 V / GND | 5 V / GND (share GND with the ESP32) |
+
+Leave **Buzzer connected** switched off in Settings until the buzzer is wired.
+
+## Build and flash
+
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software) and the **ESP32 board package**.
+2. Library Manager: install **FastLED**.
+3. Open `SunriseLamp/SunriseLamp.ino` (keep `icon.h` next to it).
+4. Board: **ESP32 Dev Module**, then upload.
+
+If colours look wrong (red and green swapped), change `COLOR_ORDER` to `RGB`.
+
+## Using it
+
+1. Join the Wi-Fi network **SunriseLamp** (open by default; set `AP_PASS` to 8+ characters to add a password).
+2. A page opens automatically. If not, go to `http://192.168.4.1`.
+3. Tap **Set time from phone** on the Home tab - **after every power-on**, because there is no RTC battery.
+4. Set your sunrise time and days on the Sunrise tab.
+
+## Custom icon
+
+`python tools/make_icon.py my_logo.png` regenerates `SunriseLamp/icon.h` (needs `pip install pillow`).
+
+## Notes
+
+- The alarm and wind-down only run once the time has been set.
+- If a mode or manual light is running when the sunrise starts, the sunrise takes over.
+- Settings tab values persist across power cuts.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
