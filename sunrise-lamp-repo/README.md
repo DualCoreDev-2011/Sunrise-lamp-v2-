@@ -35,16 +35,18 @@ An ESP32 sunrise alarm lamp that runs its **own Wi-Fi hotspot** - no router, no 
 
 Leave **Buzzer connected** switched off in Settings until the buzzer is wired.
 
-## 3D model
+## 3D model and CAD source
 
-`model/` has the lamp's base plate, designed in Tinkercad:
+**CAD source (Onshape):** [open the Onshape document](https://cad.onshape.com/documents/3800d84e81c3a8fe1893f962/w/8b37ccb97bf2ee3717ac69ff/e/2b72cf8da724df6075f3e405)
+
+`model/` has exports of the lamp design:
 
 | File | Use |
 |------|-----|
-| `sunrise_lamp_plate.step` | CAD format for Fusion 360, FreeCAD, SolidWorks, Onshape |
-| `sunrise_lamp_plate.obj` + `obj.mtl` | Original Tinkercad export |
+| `sunrise_lamp_model.step` | CAD format for Fusion 360, FreeCAD, SolidWorks, Onshape |
+| `sunrise_lamp_model.stl` | Mesh for 3D printing and slicers |
 
-The plate is 100 x 100 x 3 mm. The model uses the original Tinkercad coordinates, so it lines up with the OBJ.
+The main body is 100 x 100 x 50 mm. The STEP is generated from the STL by `tools/stl_to_step.py`, so curved parts are faceted. For the exact original geometry use the Onshape document.
 
 ## Build and flash
 
