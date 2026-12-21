@@ -1,5 +1,7 @@
 # Sunrise Lamp
 
+<p align="center"><img src="docs/sunrise-lamp.jpg" alt="The Sunrise Lamp running, 16 LEDs around a square frame with the ESP32 and breadboard in the middle" width="320"></p>
+
 An ESP32 sunrise alarm lamp that runs its **own Wi-Fi hotspot** - no router, no internet, no app install. Join the hotspot on your phone, and a web UI opens with everything you need.
 
 ## Features
@@ -32,6 +34,17 @@ An ESP32 sunrise alarm lamp that runs its **own Wi-Fi hotspot** - no router, no 
 | LED 5 V / GND | 5 V / GND (share GND with the ESP32) |
 
 Leave **Buzzer connected** switched off in Settings until the buzzer is wired.
+
+## 3D model
+
+`model/` has the lamp's base plate, designed in Tinkercad:
+
+| File | Use |
+|------|-----|
+| `sunrise_lamp_plate.step` | CAD format for Fusion 360, FreeCAD, SolidWorks, Onshape |
+| `sunrise_lamp_plate.obj` + `obj.mtl` | Original Tinkercad export |
+
+The plate is 100 x 100 x 3 mm. The model uses the original Tinkercad coordinates, so it lines up with the OBJ.
 
 ## Build and flash
 
